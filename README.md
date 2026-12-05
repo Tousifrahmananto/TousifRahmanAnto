@@ -16,17 +16,17 @@ I finished my Computer Science and Engineering degree at BRAC University in Sept
 
 ## Selected work
 
-<a href="https://github.com/Tousifrahmananto/CodeSwitch">
+<a href="https://github.com/Tousifrahmananto/AFK_PRODUCTIONS">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/codeswitch-dark.svg">
-  <img src="assets/codeswitch-light.svg" alt="CodeSwitch: converts code across five languages with a rule-based fallback" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/afk-dark.svg">
+  <img src="assets/afk-light.svg" alt="AFK Arena: esports tournament platform that cut staff payments by 30 percent" width="100%">
 </picture>
 </a>
 
-Requests go to Groq, OpenAI or Gemini with API key rotation. If every key is exhausted a rule-based engine still returns a result. It also runs converted code in a sandbox, explains the changes and shares conversions by public link. Auth uses httpOnly JWT cookies with token rotation and brute-force lockout. Multi-tenancy, role-based access and OpenTelemetry, Prometheus and Grafana monitoring sit on top.
+Built for AFK Productions, the 25-person esports production crew I run. **It reduced what we pay people to run tournament operations by 30%.** It generates single elimination, double elimination and round robin brackets, handles byes, advances winners and pushes notifications over WebSockets. Players, team managers, sponsors and admins each get their own workflows, with leaderboards, match stats and sponsor ad campaigns.
 
-<sub>Django REST Framework · React 18 · TypeScript · Monaco Editor</sub><br>
-<a href="https://code-switchgg.vercel.app">Live demo</a> · <a href="https://github.com/Tousifrahmananto/CodeSwitch">Source</a>
+<sub>React · Node.js · Express · MongoDB · Socket.IO</sub><br>
+<a href="https://afk-productions-frontend.vercel.app">Live demo</a> · <a href="https://github.com/Tousifrahmananto/AFK_PRODUCTIONS">Source</a>
 
 <br>
 
@@ -44,17 +44,17 @@ A multi-tenant billing portal for hospitals and clinics with eight roles. Encoun
 
 <br>
 
-<a href="https://github.com/Tousifrahmananto/AFK_PRODUCTIONS">
+<a href="https://github.com/Tousifrahmananto/CodeSwitch">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/afk-dark.svg">
-  <img src="assets/afk-light.svg" alt="AFK Arena: esports tournament platform" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/codeswitch-dark.svg">
+  <img src="assets/codeswitch-light.svg" alt="CodeSwitch: converts code across five languages with a rule-based fallback" width="100%">
 </picture>
 </a>
 
-Built for AFK Productions, the 25-person esports production crew I run. It generates single elimination, double elimination and round robin brackets, handles byes, advances winners and pushes notifications over WebSockets.
+Requests go to Groq, OpenAI or Gemini with API key rotation. If every key is exhausted a rule-based engine still returns a result. It also runs converted code in a sandbox, explains the changes and shares conversions by public link. Auth uses httpOnly JWT cookies with token rotation and brute-force lockout. Multi-tenancy, role-based access and OpenTelemetry, Prometheus and Grafana monitoring sit on top.
 
-<sub>React · Node.js · Express · MongoDB · Socket.IO</sub><br>
-<a href="https://afk-productions-frontend.vercel.app">Live demo</a> · <a href="https://github.com/Tousifrahmananto/AFK_PRODUCTIONS">Source</a>
+<sub>Django REST Framework · React 18 · TypeScript · Monaco Editor</sub><br>
+<a href="https://code-switchgg.vercel.app">Live demo</a> · <a href="https://github.com/Tousifrahmananto/CodeSwitch">Source</a>
 
 <br>
 
@@ -72,24 +72,11 @@ Upload PDFs up to 20 MB, search your library, preview in the browser and share a
 
 <br>
 
-<a href="https://github.com/Tousifrahmananto/Game-Physics-Lab">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/physics-dark.svg">
-  <img src="assets/physics-light.svg" alt="Game Physics Lab: browser physics sandbox" width="100%">
-</picture>
-</a>
-
-Add primitives or upload .glb, .gltf and .obj models, assign materials and run one of eleven simulations from bounce and wind tunnel to explosion and a gravity chamber. It runs entirely client-side and is still a prototype.
-
-<sub>React · Three.js · Cannon-es</sub><br>
-<a href="https://game-physics-engine-rho.vercel.app">Live demo</a> · <a href="https://github.com/Tousifrahmananto/Game-Physics-Lab">Source</a>
-
-<br>
-
 ## More builds
 
 | Project | What it is |
 | :-- | :-- |
+| **Game Physics Lab** · [demo](https://game-physics-engine-rho.vercel.app) · [source](https://github.com/Tousifrahmananto/Game-Physics-Lab) | Browser physics sandbox with 3D model uploads and eleven simulations in React, Three.js and Cannon-es |
 | **Secure Notes** · [API](https://github.com/Tousifrahmananto/care_guide_backend) · [frontend](https://github.com/Tousifrahmananto/care_guide_frontend) | Private notes and public posts on Express and MongoDB with transactions, pagination and aggregation views |
 | [**Dhaka Bus Tracker**](https://github.com/Tousifrahmananto/credosis_backend_task) | Node.js and SQLite backend demo with per-bus bearer tokens and Swagger docs, on simulated data |
 | **LMS Platform** | Four roles, enrollment, progress tracking and auto-graded quizzes on Next.js and Strapi |

@@ -98,8 +98,8 @@ b += text("Settled once", 456, 156, 20, "bold", cls="ok") + f'<g class="dup">{te
 svg("medipay", 240, "MediPay: three partial payments settle an invoice and a duplicate notification is ignored", b, css + appear("ok", 56) + appear("dup", 70))
 
 # ---- AFK: a bracket that advances its winners
-b, css = plate("AFK Arena", "Esports tournaments with", "automatic brackets and live"), ""
-b += text("updates over Socket.IO.", 38, 186, 20, fill="muted")
+b, css = plate("AFK Arena", "Automated tournaments that", "cut what we pay people"), ""
+b += text("to run them by 30%.", 38, 186, 20, fill="muted")
 ys = [48, 94, 146, 192]
 for y, t in zip(ys, ["Team A", "Team B", "Team C", "Team D"]):
     b += text(t, 456, y + 6, 20) + line(540, y, 590, y)
@@ -120,11 +120,4 @@ b += f'<g class="ok">{text("owner: 200", 844, 123, 20, "bold", "accent", "end")}
 b += f'<g class="no">{text("someone else asks", 456, 198, 20, fill="muted")}{text("refused", 844, 198, 20, "bold", anchor="end")}</g>'
 svg("archive", 240, "The Archive: the owner can read their files and anyone else is refused", b, appear("ok", 16) + appear("no", 48))
 
-# ---- Physics: a ball bouncing to rest
-b = text("Game Physics Lab", 36, 84, 46, "serif", track=-0.015) + text("Try how objects behave in", 38, 130, 20, fill="muted") + text("the browser before rebuilding", 38, 158, 20, fill="muted") + text("them inside a game engine.", 38, 186, 20, fill="muted") + line(416, 30, 416, 210)
-trail = "M470 56Q540 56 580 196Q630 40 680 196Q715 110 750 196Q772 160 794 196L840 196"
-b += line(446, 207, 852, 207, "muted") + f'<path d="{trail}" fill="none" class="s-line" stroke-width="1.5" stroke-dasharray="3 5"/>'
-b += f'<circle r="11" class="f-accent ball"/>'
-css = f".ball{{offset-path:path('{trail}');offset-distance:100%;animation:drop 4s linear infinite}}@keyframes drop{{0%{{offset-distance:0%}}85%,100%{{offset-distance:100%}}}}"
-svg("physics", 240, "Game Physics Lab: a ball bouncing to rest", b, css)
 print("built", len(list((ROOT / "assets").glob("*.svg"))), "files")
