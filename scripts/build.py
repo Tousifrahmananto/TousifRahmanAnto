@@ -13,9 +13,10 @@ def sans_at(w):
     return instantiateVariableFont(TTFont(FONTS / "dm-sans.woff2"), {a.axisTag: (w if a.axisTag == "wght" else a.defaultValue) for a in TTFont(FONTS / "dm-sans.woff2")["fvar"].axes})
 FACES = {"serif": serif, "sans": sans_at(400), "bold": sans_at(600)}
 
+# Winter: frost-white paper by day, a snowy night sky by dark.
 THEMES = {
-    "light": dict(bg="#f8f9fc", ink="#1c2027", muted="#626976", line="#d9dee7", accent="#2357e8"),
-    "dark": dict(bg="#12151b", ink="#eef0f5", muted="#9aa2b1", line="#2b313d", accent="#97b5ff"),
+    "light": dict(bg="#f3f8fc", ink="#0f2538", muted="#4f6a84", line="#cddff0", accent="#2470b3", snow="#9fc2e0", drift="#ffffff"),
+    "dark": dict(bg="#0b1724", ink="#eaf3fb", muted="#8ea8c2", line="#1f3549", accent="#8fd0ff", snow="#ffffff", drift="#dcecf8"),
 }
 W = 880
 
@@ -41,7 +42,40 @@ def line(x1, y1, x2, y2, stroke="line", w=1, extra=""):
 def box(x, y, w, h, stroke="line", extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" class="s-{stroke}" fill="none" {extra}/>'
 
-def svg(name, h, label, body, css=""):
+import random
+def snow(h, count, seed):
+    """Flakes fall through the whole frame; a soft drift settles along the bottom."""
+    rnd = random.Random(seed)
+    flakes, css = "", f"@keyframes fall{h}{{from{{transform:translateY(-12px)}}to{{transform:translateY({h+12}px)}}}}@keyframes sway{{50%{{transform:translateX(9px)}}}}"
+    for _ in range(count):
+        x, r, dur = rnd.uniform(6, W - 6), rnd.choice([1.2, 1.6, 2, 2.6]), rnd.uniform(14, 28)
+        y = rnd.uniform(0, h)  # resting position when motion is off
+        flakes += (f'<g style="animation:fall{h} {dur:.1f}s linear {-rnd.uniform(0,dur):.1f}s infinite">'
+                   f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" class="f-snow" opacity="{rnd.uniform(.45,.95):.2f}" '
+                   f'style="animation:sway {rnd.uniform(3,6):.1f}s ease-in-out infinite"/></g>')
+    pts = " ".join(f"Q{x+30} {h-14-rnd.uniform(0,8):.0f} {x+60} {h-6-rnd.uniform(0,4):.0f}" for x in range(0, W, 60))
+    drift = f'<path d="M0 {h}V{h-6}{pts}V{h}Z" class="f-drift s-line"/>'
+    return f'<g aria-hidden="true">{flakes}</g>', drift, css
+
+def flake(cx, cy, r, cls="s-accent", extra=""):
+    """A six-armed snowflake drawn with strokes."""
+    import math
+    d = ""
+    for i in range(6):
+        a = math.radians(i * 60)
+        ex, ey = cx + r * math.cos(a), cy + r * math.sin(a)
+        d += f"M{cx} {cy}L{ex:.1f} {ey:.1f}"
+        for t in (0.45, 0.7):
+            bx, by = cx + r * t * math.cos(a), cy + r * t * math.sin(a)
+            for s2 in (-1, 1):
+                b2 = a + s2 * math.radians(45)
+                d += f"M{bx:.1f} {by:.1f}L{bx + r*0.22*math.cos(b2):.1f} {by + r*0.22*math.sin(b2):.1f}"
+    return f'<path d="{d}" fill="none" stroke-width="1.6" stroke-linecap="round" class="{cls}" {extra}/>'
+
+def svg(name, h, label, body, css="", flakes=26):
+    sky, drift, snow_css = snow(h, flakes, name)
+    body = sky + body + drift
+    css += snow_css
     for theme, c in THEMES.items():
         colors = "".join(f".f-{k}{{fill:{v}}}.s-{k}{{stroke:{v}}}" for k, v in c.items())
         # Resting state is the finished picture, so reduced motion only has to switch animation off.
@@ -68,10 +102,12 @@ for i, (x, n) in enumerate(nodes):
     b += f'<circle cx="{x}" cy="380" r="6" class="f-bg s-accent" stroke-width="2"/>'
     b += f'<circle cx="{x}" cy="380" r="3" class="f-accent hit" style="animation-delay:{i*0.8:.1f}s"/>'
     b += text(n, x, 418, 19, "bold" if i == 4 else "sans", "ink" if i == 4 else "muted", "start" if i == 0 else "end" if i == 4 else "middle")
+b += '<g class="spin">' + flake(752, 160, 44, extra='opacity=".45"') + '</g><g class="spin2">' + flake(826, 122, 16, extra='opacity=".6"') + '</g>'
 svg("hero", 444, "Tousif Rahman Anto, backend and full-stack engineer in Dhaka, open to junior roles", b,
     "@keyframes rise{from{opacity:0;transform:translateY(14px)}}.rise{animation:rise .8s cubic-bezier(.23,1,.32,1) both}"
     ".trace{stroke-dasharray:100;animation:run 6s linear infinite}@keyframes run{0%{stroke-dashoffset:100}53%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}"
-    ".hit{animation:hit 6s linear infinite both}@keyframes hit{0%{opacity:0}3%,78%{opacity:1}88%,100%{opacity:0}}")
+    ".hit{animation:hit 6s linear infinite both}@keyframes hit{0%{opacity:0}3%,78%{opacity:1}88%,100%{opacity:0}}"
+    ".spin{transform-origin:752px 160px;animation:spin 40s linear infinite}.spin2{transform-origin:826px 122px;animation:spin 24s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}", flakes=46)
 
 def plate(title, sub1, sub2):
     return text(title, 36, 84, 54, "serif", track=-0.015) + text(sub1, 38, 130, 20, fill="muted") + text(sub2, 38, 158, 20, fill="muted") + line(416, 30, 416, 210)
@@ -119,5 +155,8 @@ for i, n in enumerate(["thesis.pdf", "resume.pdf"]):
 b += f'<g class="ok">{text("owner: 200", 844, 123, 20, "bold", "accent", "end")}</g>' + line(456, 164, 844, 164)
 b += f'<g class="no">{text("someone else asks", 456, 198, 20, fill="muted")}{text("refused", 844, 198, 20, "bold", anchor="end")}</g>'
 svg("archive", 240, "The Archive: the owner can read their files and anyone else is refused", b, appear("ok", 16) + appear("no", 48))
+
+# ---- a snowbank to divide README sections
+svg("snow", 56, "", "", flakes=30)
 
 print("built", len(list((ROOT / "assets").glob("*.svg"))), "files")

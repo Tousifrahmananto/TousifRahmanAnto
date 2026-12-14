@@ -14,6 +14,11 @@
 
 I finished my Computer Science and Engineering degree at BRAC University in September 2026 and I'm looking for junior backend or full-stack roles. I build web software with Node, Django and Next.js and more recently LLM APIs, multi-tenant data and real-time updates.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snow-dark.svg">
+  <img src="assets/snow-light.svg" alt="" width="100%">
+</picture>
+
 ## Selected work
 
 <a href="https://github.com/Tousifrahmananto/AFK_PRODUCTIONS">
@@ -72,6 +77,11 @@ Upload PDFs up to 20 MB, search your library, preview in the browser and share a
 
 <br>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snow-dark.svg">
+  <img src="assets/snow-light.svg" alt="" width="100%">
+</picture>
+
 ## More builds
 
 | Project | What it is |
@@ -85,6 +95,11 @@ Upload PDFs up to 20 MB, search your library, preview in the browser and share a
 | [**Workshop Appointments**](https://github.com/Tousifrahmananto/Workshop-Appointments) | PHP and MySQL car workshop booking with an admin login |
 | [**This portfolio**](https://github.com/Tousifrahmananto/TOUSIFRAHMANANTOPORT) | Prerendered React and Vite site with generated structured data |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snow-dark.svg">
+  <img src="assets/snow-light.svg" alt="" width="100%">
+</picture>
+
 ## Toolbox
 
 | | |
@@ -94,6 +109,11 @@ Upload PDFs up to 20 MB, search your library, preview in the browser and share a
 | **Frontend** | React, Next.js, Vite, Tailwind CSS, Three.js, Flutter |
 | **Data and delivery** | MongoDB, PostgreSQL, MySQL, Supabase, Docker, Vercel, Railway, Render |
 | **AI** | OpenAI API, Groq, Gemini, LangChain |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snow-dark.svg">
+  <img src="assets/snow-light.svg" alt="" width="100%">
+</picture>
 
 ## Research and community
 
